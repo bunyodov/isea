@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Membership";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Membership</h1>
+        <p class="text-muted">Join the global ISEA community</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-8 text-center">
+                <h2 class="fw-bold mb-3">Why Join ISEA?</h2>
+                <p class="lead text-muted">
+                    ISEA membership connects you with a global network of researchers, educators, and professionals
+                    dedicated to advancing science and education worldwide.
+                </p>
+            </div>
+        </div>
+
+        <h3 class="text-center mb-4">Membership Plans</h3>
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-white text-center py-4">
+                        <h4 class="mb-1">Student</h4>
+                        <div class="display-5 fw-bold text-primary">$25</div>
+                        <small class="text-muted">per year</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Access to online resources</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Newsletter subscription</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Event discounts</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Member directory access</li>
+                            <li class="py-2 text-muted"><i class="bi bi-x-circle me-2"></i>Journal access (limited)</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-4">
+                        <a asp-action="Join" class="btn btn-outline-primary w-100">Get Started</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100 border-primary">
+                    <div class="card-header bg-primary text-white text-center py-4">
+                        <span class="badge bg-warning text-dark mb-2">Most Popular</span>
+                        <h4 class="mb-1">Individual</h4>
+                        <div class="display-5 fw-bold">$99</div>
+                        <small>per year</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>All Student benefits</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Full journal access</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Publishing opportunities</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Voting rights</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Networking events</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-4">
+                        <a asp-action="Join" class="btn btn-primary w-100">Join Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-white text-center py-4">
+                        <h4 class="mb-1">Corporate</h4>
+                        <div class="display-5 fw-bold text-primary">$499</div>
+                        <small class="text-muted">per year</small>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>All Individual benefits</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Up to 5 team members</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Logo on website</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Priority sponsorship</li>
+                            <li class="py-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Dedicated support</li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-white border-0 pb-4">
+                        <a asp-action="Corporate" class="btn btn-outline-primary w-100">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

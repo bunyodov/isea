@@ -1,0 +1,322 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ISEA.Infrastructure.Identity.ApplicationUser> SignInManager
+@inject UserManager<ISEA.Infrastructure.Identity.ApplicationUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ISEA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --primary-color: #1a56db;
+            --secondary-color: #0f172a;
+            --accent-color: #3b82f6;
+            --light-bg: #f8fafc;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #334155;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary-color) !important;
+        }
+        .top-bar {
+            background: var(--secondary-color);
+            padding: 8px 0;
+            font-size: 0.875rem;
+        }
+        .top-bar a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+        .top-bar a:hover {
+            color: #fff;
+        }
+        .main-nav {
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .main-nav .nav-link {
+            color: var(--secondary-color);
+            font-weight: 500;
+            padding: 1rem 1.25rem !important;
+            transition: color 0.2s;
+        }
+        .main-nav .nav-link:hover {
+            color: var(--primary-color);
+        }
+        .main-nav .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+        }
+        .main-nav .dropdown-item {
+            padding: 0.75rem 1rem;
+            border-radius: 0.375rem;
+        }
+        .main-nav .dropdown-item:hover {
+            background: var(--light-bg);
+        }
+        .btn-primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-primary:hover {
+            background: #1e40af;
+            border-color: #1e40af;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3b82f6 100%);
+            color: #fff;
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+        .card {
+            border: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 0.75rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        .card-img-top {
+            border-radius: 0.75rem 0.75rem 0 0;
+            height: 200px;
+            object-fit: cover;
+        }
+        footer {
+            background: var(--secondary-color);
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        footer h5 {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            padding: 0.25rem 0;
+        }
+        footer a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            border-top: 1px solid #334155;
+            padding-top: 1.5rem;
+            margin-top: 2rem;
+        }
+        .newsletter-form {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+        .newsletter-form input {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+        }
+        .newsletter-form input::placeholder {
+            color: #94a3b8;
+        }
+        .badge-featured {
+            background: #fbbf24;
+            color: #000;
+        }
+        .event-date {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            min-width: 80px;
+        }
+        .event-date .day {
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .event-date .month {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar d-none d-lg-block">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <a href="mailto:contact@isea.org"><i class="bi bi-envelope me-1"></i> contact@isea.org</a>
+                    <a href="tel:+1234567890"><i class="bi bi-telephone me-1"></i> +1 234 567 890</a>
+                </div>
+                <div>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <a asp-controller="Account" asp-action="Manage"><i class="bi bi-person me-1"></i> My Account</a>
+                        <a asp-area="" asp-controller="Account" asp-action="LogoutGet"><i class="bi bi-box-arrow-right me-1"></i> Logout</a>
+                    }
+                    else
+                    {
+                        <a asp-area="" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a>
+                        <a asp-area="" asp-controller="Account" asp-action="Register"><i class="bi bi-person-plus me-1"></i> Register</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="navbar navbar-expand-lg main-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-globe-americas me-2"></i>ISEA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Who We Are</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="About">About ISEA</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Mission">Our Mission</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Board">Board & Governance</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Partners">Partners</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">What We Do</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Events" asp-action="Index">Events & Conferences</a></li>
+                            <li><a class="dropdown-item" asp-controller="Publications" asp-action="Index">Publications</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Research">Research Programs</a></li>
+                            <li><a class="dropdown-item" asp-controller="Home" asp-action="Webinars">Webinars</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Membership</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Membership" asp-action="Index">Membership Overview</a></li>
+                            <li><a class="dropdown-item" asp-controller="Membership" asp-action="Benefits">Benefits</a></li>
+                            <li><a class="dropdown-item" asp-controller="Membership" asp-action="Join">Join ISEA</a></li>
+                            <li><a class="dropdown-item" asp-controller="Membership" asp-action="Corporate">Corporate Membership</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="News" asp-action="Index">News</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" asp-controller="Contact" asp-action="Index">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex ms-3">
+                    <a class="btn btn-primary" asp-controller="Membership" asp-action="Join">
+                        <i class="bi bi-person-plus me-1"></i> Join Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Alerts -->
+    <div class="container mt-3">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle me-2"></i>@TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>@TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5><i class="bi bi-globe-americas me-2"></i>ISEA</h5>
+                    <p>International Scientific and Educational Association - Advancing knowledge and collaboration worldwide.</p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a href="#" class="fs-5"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="fs-5"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="fs-5"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <a asp-controller="Home" asp-action="About">About Us</a>
+                    <a asp-controller="Events" asp-action="Index">Events</a>
+                    <a asp-controller="Publications" asp-action="Index">Publications</a>
+                    <a asp-controller="News" asp-action="Index">News</a>
+                    <a asp-controller="Contact" asp-action="Index">Contact</a>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h5>Membership</h5>
+                    <a asp-controller="Membership" asp-action="Index">Overview</a>
+                    <a asp-controller="Membership" asp-action="Benefits">Benefits</a>
+                    <a asp-controller="Membership" asp-action="Join">Join Now</a>
+                    <a asp-controller="Membership" asp-action="Corporate">Corporate</a>
+                </div>
+                <div class="col-lg-4 col-md-4 mb-4">
+                    <h5>Newsletter</h5>
+                    <p class="small">Subscribe to our newsletter for the latest updates.</p>
+                    <form asp-controller="Home" asp-action="SubscribeNewsletter" method="post" class="newsletter-form">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-2">
+                            <input type="email" name="email" class="form-control" placeholder="Your email address" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+                <p class="mb-0">&copy; @DateTime.Now.Year ISEA. All rights reserved.</p>
+                <div>
+                    <a href="#" class="me-3">Privacy Policy</a>
+                    <a href="#" class="me-3">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

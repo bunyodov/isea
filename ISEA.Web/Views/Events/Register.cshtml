@@ -1,0 +1,112 @@
+@model ISEA.Application.DTOs.Events.EventRegistrationDto
+@{
+    var evt = ViewBag.Event as ISEA.Application.DTOs.Events.EventDto;
+    ViewData["Title"] = "Register for " + evt?.Title;
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Event Registration</h1>
+        <p class="text-muted">Register for @evt?.Title</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Registration Form</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" asp-action="Register" asp-route-eventId="@evt?.Id">
+                            @Html.AntiForgeryToken()
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" name="FirstName" class="form-control" value="@Model.FirstName" required />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Last Name *</label>
+                                    <input type="text" name="LastName" class="form-control" value="@Model.LastName" required />
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email *</label>
+                                    <input type="email" name="Email" class="form-control" value="@Model.Email" required />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" name="Phone" class="form-control" value="@Model.Phone" />
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Organization</label>
+                                    <input type="text" name="Organization" class="form-control" value="@Model.Organization" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Country</label>
+                                    <select name="Country" class="form-select">
+                                        <option value="">Select Country</option>
+                                        <option value="Uzbekistan">Uzbekistan</option>
+                                        <option value="United States">United States</option>
+                                        <option value="United Kingdom">United Kingdom</option>
+                                        <option value="Germany">Germany</option>
+                                        <option value="France">France</option>
+                                        <option value="Russia">Russia</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Special Requirements</label>
+                                <textarea name="SpecialRequirements" class="form-control" rows="3" placeholder="Dietary requirements, accessibility needs, etc.">@Model.SpecialRequirements</textarea>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="terms" required />
+                                <label class="form-check-label" for="terms">
+                                    I agree to the event terms and conditions *
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle me-2"></i>Complete Registration
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Event Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>@evt?.Title</h6>
+                        <ul class="list-unstyled text-muted small">
+                            <li class="py-1"><i class="bi bi-calendar me-2"></i>@evt?.StartDate.ToString("MMM dd, yyyy")</li>
+                            <li class="py-1"><i class="bi bi-clock me-2"></i>@evt?.StartDate.ToString("HH:mm") - @evt?.EndDate.ToString("HH:mm")</li>
+                            <li class="py-1">
+                                <i class="bi bi-geo-alt me-2"></i>
+                                @(evt?.IsOnline == true ? "Online Event" : evt?.Location ?? "TBA")
+                            </li>
+                            @if (evt?.RegistrationFee.HasValue == true)
+                            {
+                                <li class="py-1"><i class="bi bi-currency-dollar me-2"></i>$@evt.RegistrationFee</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

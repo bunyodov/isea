@@ -1,0 +1,120 @@
+@model ISEA.Application.Common.Models.PaginatedList<ISEA.Application.DTOs.Events.EventListDto>
+@{
+    ViewData["Title"] = "Events";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Events & Conferences</h1>
+        <p class="text-muted">Join our upcoming events and connect with the community</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Filter -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">Event Type</label>
+                        <select name="type" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="Conference">Conference</option>
+                            <option value="Webinar">Webinar</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Seminar">Seminar</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Show</label>
+                        <select name="upcoming" class="form-select">
+                            <option value="true" selected>Upcoming Events</option>
+                            <option value="false">All Events</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary w-100">Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Events List -->
+        <div class="row">
+            @if (Model.Items.Any())
+            {
+                @foreach (var evt in Model.Items)
+                {
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100">
+                            @if (!string.IsNullOrEmpty(evt.FeaturedImageUrl))
+                            {
+                                <img src="@evt.FeaturedImageUrl" class="card-img-top" alt="@evt.Title" />
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-primary d-flex align-items-center justify-content-center text-white" style="height: 150px;">
+                                    <div class="text-center">
+                                        <div class="display-4 fw-bold">@evt.StartDate.Day</div>
+                                        <div class="text-uppercase">@evt.StartDate.ToString("MMM yyyy")</div>
+                                    </div>
+                                </div>
+                            }
+                            <div class="card-body">
+                                <span class="badge bg-primary mb-2">@evt.EventType</span>
+                                @if (evt.IsFeatured)
+                                {
+                                    <span class="badge badge-featured mb-2">Featured</span>
+                                }
+                                <h5 class="card-title">@evt.Title</h5>
+                                <p class="text-muted small mb-2">
+                                    <i class="bi bi-calendar me-1"></i>
+                                    @evt.StartDate.ToString("MMM dd") - @evt.EndDate.ToString("MMM dd, yyyy")
+                                </p>
+                                <p class="text-muted small mb-3">
+                                    <i class="bi bi-geo-alt me-1"></i>
+                                    @(evt.IsOnline ? "Online Event" : evt.Location ?? "TBA")
+                                </p>
+                                <p class="card-text">@evt.Summary</p>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a asp-action="Details" asp-route-slug="@evt.Slug" class="btn btn-primary w-100">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-calendar-event fs-1 text-muted mb-3 d-block"></i>
+                    <p class="text-muted">No events found.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageNumber - 1)">Previous</a>
+                    </li>
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageNumber + 1)">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+</section>

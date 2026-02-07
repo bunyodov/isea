@@ -1,0 +1,219 @@
+@model ISEA.Web.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1 class="display-4 fw-bold mb-4">International Scientific and Educational Association</h1>
+                <p class="lead mb-4">Advancing knowledge, fostering collaboration, and driving innovation across scientific and educational communities worldwide.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a asp-controller="Membership" asp-action="Join" class="btn btn-light btn-lg px-4">
+                        <i class="bi bi-person-plus me-2"></i>Join ISEA
+                    </a>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-outline-light btn-lg px-4">
+                        Learn More <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="text-center">
+                    <i class="bi bi-globe-americas" style="font-size: 15rem; opacity: 0.2;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 col-6 mb-4 mb-md-0">
+                <div class="display-5 fw-bold text-primary">50+</div>
+                <div class="text-muted">Countries</div>
+            </div>
+            <div class="col-md-3 col-6 mb-4 mb-md-0">
+                <div class="display-5 fw-bold text-primary">10K+</div>
+                <div class="text-muted">Members</div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="display-5 fw-bold text-primary">200+</div>
+                <div class="text-muted">Events Annually</div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="display-5 fw-bold text-primary">500+</div>
+                <div class="text-muted">Publications</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest News Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Latest News</h2>
+            <a asp-controller="News" asp-action="Index" class="btn btn-outline-primary">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row">
+            @if (Model.FeaturedNews.Any())
+            {
+                @foreach (var news in Model.FeaturedNews)
+                {
+                    <div class="col-md-6 col-lg-3 mb-4">
+                        <div class="card h-100">
+                            @if (!string.IsNullOrEmpty(news.FeaturedImageUrl))
+                            {
+                                <img src="@news.FeaturedImageUrl" class="card-img-top" alt="@news.Title" />
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="bi bi-newspaper fs-1 text-muted"></i>
+                                </div>
+                            }
+                            <div class="card-body">
+                                @if (news.IsFeatured)
+                                {
+                                    <span class="badge badge-featured mb-2">Featured</span>
+                                }
+                                <h5 class="card-title">@news.Title</h5>
+                                <p class="card-text text-muted small">@news.Summary.Substring(0, Math.Min(100, news.Summary.Length))...</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        @(news.PublishedAt?.ToString("MMM dd, yyyy") ?? "")
+                                    </small>
+                                    <a asp-controller="News" asp-action="Details" asp-route-slug="@news.Slug" class="btn btn-sm btn-outline-primary">
+                                        Read More
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-newspaper fs-1 text-muted mb-3"></i>
+                    <p class="text-muted">No news articles available at the moment.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Upcoming Events</h2>
+            <a asp-controller="Events" asp-action="Index" class="btn btn-outline-primary">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        <div class="row">
+            @if (Model.UpcomingEvents.Any())
+            {
+                @foreach (var evt in Model.UpcomingEvents)
+                {
+                    <div class="col-lg-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <div class="d-flex">
+                                    <div class="event-date me-3">
+                                        <div class="day">@evt.StartDate.Day</div>
+                                        <div class="month">@evt.StartDate.ToString("MMM")</div>
+                                    </div>
+                                    <div>
+                                        <span class="badge bg-primary mb-2">@evt.EventType</span>
+                                        <h5 class="card-title mb-2">@evt.Title</h5>
+                                        <p class="text-muted small mb-2">
+                                            <i class="bi bi-geo-alt me-1"></i>
+                                            @(evt.IsOnline ? "Online Event" : evt.Location ?? "TBA")
+                                        </p>
+                                    </div>
+                                </div>
+                                <p class="card-text mt-3">@evt.Summary.Substring(0, Math.Min(120, evt.Summary.Length))...</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0">
+                                <a asp-controller="Events" asp-action="Details" asp-route-slug="@evt.Slug" class="btn btn-primary w-100">
+                                    Learn More & Register
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-calendar-event fs-1 text-muted mb-3"></i>
+                    <p class="text-muted">No upcoming events at the moment. Check back soon!</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title text-center">What We Offer</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-mortarboard fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Education & Training</h5>
+                        <p class="card-text text-muted">Access world-class educational resources, webinars, and training programs to advance your knowledge.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-people fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Global Network</h5>
+                        <p class="card-text text-muted">Connect with researchers, educators, and professionals from around the world.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <i class="bi bi-journal-richtext fs-1 text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Publications</h5>
+                        <p class="card-text text-muted">Publish your research and access our extensive library of scientific journals and articles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);">
+    <div class="container text-center text-white">
+        <h2 class="fw-bold mb-3">Ready to Join Our Community?</h2>
+        <p class="lead mb-4">Become a member today and unlock exclusive benefits, resources, and opportunities.</p>
+        <a asp-controller="Membership" asp-action="Join" class="btn btn-light btn-lg px-5">
+            <i class="bi bi-person-plus me-2"></i>Join ISEA Today
+        </a>
+    </div>
+</section>

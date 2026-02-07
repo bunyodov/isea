@@ -1,0 +1,187 @@
+@model ISEA.Application.DTOs.Events.EventDto
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="py-5">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Events" asp-action="Index">Events</a></li>
+                <li class="breadcrumb-item active">@Model.Title</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <span class="badge bg-primary mb-3">@Model.EventType</span>
+                <span class="badge bg-secondary mb-3">@Model.Status</span>
+                @if (Model.IsFeatured)
+                {
+                    <span class="badge badge-featured mb-3">Featured</span>
+                }
+
+                <h1 class="fw-bold mb-4">@Model.Title</h1>
+
+                @if (!string.IsNullOrEmpty(Model.FeaturedImageUrl))
+                {
+                    <img src="@Model.FeaturedImageUrl" class="img-fluid rounded mb-4" alt="@Model.Title" />
+                }
+
+                <div class="lead mb-4">@Model.Summary</div>
+
+                <div class="article-content mb-5">
+                    @Html.Raw(Model.Description)
+                </div>
+
+                @if (Model.Speakers.Any())
+                {
+                    <h4 class="mb-4">Speakers</h4>
+                    <div class="row mb-5">
+                        @foreach (var speaker in Model.Speakers)
+                        {
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body d-flex">
+                                        @if (!string.IsNullOrEmpty(speaker.PhotoUrl))
+                                        {
+                                            <img src="@speaker.PhotoUrl" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;" />
+                                        }
+                                        else
+                                        {
+                                            <div class="bg-light rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                                <i class="bi bi-person fs-2 text-muted"></i>
+                                            </div>
+                                        }
+                                        <div>
+                                            <h6 class="mb-1">@speaker.Name</h6>
+                                            @if (!string.IsNullOrEmpty(speaker.Title))
+                                            {
+                                                <small class="text-muted d-block">@speaker.Title</small>
+                                            }
+                                            @if (!string.IsNullOrEmpty(speaker.Organization))
+                                            {
+                                                <small class="text-muted">@speaker.Organization</small>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (Model.Agendas.Any())
+                {
+                    <h4 class="mb-4">Agenda</h4>
+                    <div class="list-group mb-5">
+                        @foreach (var agenda in Model.Agendas)
+                        {
+                            <div class="list-group-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">@agenda.Title</h6>
+                                        @if (!string.IsNullOrEmpty(agenda.Description))
+                                        {
+                                            <p class="mb-1 text-muted small">@agenda.Description</p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(agenda.SpeakerName))
+                                        {
+                                            <small class="text-muted"><i class="bi bi-person me-1"></i>@agenda.SpeakerName</small>
+                                        }
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge bg-light text-dark">
+                                            @agenda.StartTime.ToString("HH:mm") - @agenda.EndTime.ToString("HH:mm")
+                                        </span>
+                                        @if (!string.IsNullOrEmpty(agenda.Location))
+                                        {
+                                            <br /><small class="text-muted">@agenda.Location</small>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 100px;">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Event Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="py-2 border-bottom">
+                                <i class="bi bi-calendar text-primary me-2"></i>
+                                <strong>Date:</strong><br />
+                                <span class="ms-4">@Model.StartDate.ToString("MMMM dd, yyyy")</span>
+                                @if (Model.StartDate.Date != Model.EndDate.Date)
+                                {
+                                    <span>- @Model.EndDate.ToString("MMMM dd, yyyy")</span>
+                                }
+                            </li>
+                            <li class="py-2 border-bottom">
+                                <i class="bi bi-clock text-primary me-2"></i>
+                                <strong>Time:</strong><br />
+                                <span class="ms-4">@Model.StartDate.ToString("HH:mm") - @Model.EndDate.ToString("HH:mm")</span>
+                            </li>
+                            <li class="py-2 border-bottom">
+                                <i class="bi bi-geo-alt text-primary me-2"></i>
+                                <strong>Location:</strong><br />
+                                <span class="ms-4">
+                                    @if (Model.IsOnline)
+                                    {
+                                        <span>Online Event</span>
+                                    }
+                                    else
+                                    {
+                                        @(Model.Location ?? "TBA")
+                                        @if (!string.IsNullOrEmpty(Model.City))
+                                        {
+                                            <br /><span class="ms-4">@Model.City, @Model.Country</span>
+                                        }
+                                    }
+                                </span>
+                            </li>
+                            @if (Model.RegistrationFee.HasValue)
+                            {
+                                <li class="py-2 border-bottom">
+                                    <i class="bi bi-currency-dollar text-primary me-2"></i>
+                                    <strong>Registration Fee:</strong><br />
+                                    <span class="ms-4">$@Model.RegistrationFee</span>
+                                    @if (Model.MemberDiscount.HasValue && Model.MemberDiscount > 0)
+                                    {
+                                        <br /><span class="ms-4 text-success">Members save $@Model.MemberDiscount</span>
+                                    }
+                                </li>
+                            }
+                            @if (Model.MaxAttendees.HasValue)
+                            {
+                                <li class="py-2 border-bottom">
+                                    <i class="bi bi-people text-primary me-2"></i>
+                                    <strong>Capacity:</strong><br />
+                                    <span class="ms-4">@Model.RegisteredCount / @Model.MaxAttendees registered</span>
+                                </li>
+                            }
+                            @if (Model.RegistrationDeadline.HasValue)
+                            {
+                                <li class="py-2">
+                                    <i class="bi bi-alarm text-primary me-2"></i>
+                                    <strong>Registration Deadline:</strong><br />
+                                    <span class="ms-4">@Model.RegistrationDeadline.Value.ToString("MMMM dd, yyyy")</span>
+                                </li>
+                            }
+                        </ul>
+
+                        <a asp-action="Register" asp-route-slug="@Model.Slug" class="btn btn-primary w-100 btn-lg mt-3">
+                            <i class="bi bi-person-plus me-2"></i>Register Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,85 @@
+@model ISEA.Application.DTOs.News.NewsDto
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="breadcrumb-item"><a asp-controller="News" asp-action="Index">News</a></li>
+                        <li class="breadcrumb-item active">@Model.Title</li>
+                    </ol>
+                </nav>
+
+                @if (!string.IsNullOrEmpty(Model.CategoryName))
+                {
+                    <span class="badge bg-primary mb-3">@Model.CategoryName</span>
+                }
+
+                <h1 class="fw-bold mb-3">@Model.Title</h1>
+
+                <div class="d-flex gap-4 text-muted mb-4">
+                    @if (!string.IsNullOrEmpty(Model.Author))
+                    {
+                        <span><i class="bi bi-person me-1"></i> @Model.Author</span>
+                    }
+                    <span><i class="bi bi-calendar me-1"></i> @(Model.PublishedAt?.ToString("MMMM dd, yyyy") ?? Model.CreatedAt.ToString("MMMM dd, yyyy"))</span>
+                    <span><i class="bi bi-eye me-1"></i> @Model.ViewCount views</span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.FeaturedImageUrl))
+                {
+                    <img src="@Model.FeaturedImageUrl" class="img-fluid rounded mb-4" alt="@Model.Title" />
+                }
+
+                <div class="lead mb-4">@Model.Summary</div>
+
+                <div class="article-content">
+                    @Html.Raw(Model.Content)
+                </div>
+
+                @if (Model.Tags.Any())
+                {
+                    <div class="mt-4 pt-4 border-top">
+                        <strong>Tags:</strong>
+                        @foreach (var tag in Model.Tags)
+                        {
+                            <a href="#" class="badge bg-light text-dark text-decoration-none me-1">@tag</a>
+                        }
+                    </div>
+                }
+
+                <!-- Share -->
+                <div class="mt-4 pt-4 border-top">
+                    <strong>Share:</strong>
+                    <a href="#" class="btn btn-outline-primary btn-sm ms-2"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="btn btn-outline-info btn-sm"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="btn btn-outline-primary btn-sm"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Newsletter</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Subscribe to our newsletter for the latest updates.</p>
+                        <form asp-controller="Home" asp-action="SubscribeNewsletter" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <input type="email" name="email" class="form-control" placeholder="Your email" required />
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

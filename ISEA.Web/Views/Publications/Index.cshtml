@@ -1,0 +1,125 @@
+@model ISEA.Application.Common.Models.PaginatedList<ISEA.Application.DTOs.Publications.PublicationListDto>
+@{
+    ViewData["Title"] = "Publications";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Publications</h1>
+        <p class="text-muted">Explore our collection of journals, articles, and research papers</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Filter -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label">Search</label>
+                        <input type="text" name="search" class="form-control" placeholder="Search publications..." value="@ViewBag.Search" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Type</label>
+                        <select name="type" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="Journal">Journal</option>
+                            <option value="Article">Article</option>
+                            <option value="Book">Book</option>
+                            <option value="Report">Report</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Year</label>
+                        <select name="year" class="form-select">
+                            <option value="">All Years</option>
+                            @for (int y = DateTime.Now.Year; y >= 2010; y--)
+                            {
+                                <option value="@y">@y</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary w-100">Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Publications Grid -->
+        <div class="row">
+            @if (Model.Items.Any())
+            {
+                @foreach (var pub in Model.Items)
+                {
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            @if (!string.IsNullOrEmpty(pub.CoverImageUrl))
+                            {
+                                <img src="@pub.CoverImageUrl" class="card-img-top" alt="@pub.Title" style="height: 200px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="bi bi-journal-richtext fs-1 text-muted"></i>
+                                </div>
+                            }
+                            <div class="card-body">
+                                <span class="badge bg-secondary mb-2">@pub.Type</span>
+                                @if (pub.IsFeatured)
+                                {
+                                    <span class="badge badge-featured mb-2">Featured</span>
+                                }
+                                <h5 class="card-title">@pub.Title</h5>
+                                @if (!string.IsNullOrEmpty(pub.Authors))
+                                {
+                                    <p class="text-muted small mb-2"><i class="bi bi-person me-1"></i>@pub.Authors</p>
+                                }
+                                @if (pub.Year.HasValue)
+                                {
+                                    <p class="text-muted small mb-2"><i class="bi bi-calendar me-1"></i>@pub.Year</p>
+                                }
+                                @if (!string.IsNullOrEmpty(pub.Summary))
+                                {
+                                    <p class="card-text small">@pub.Summary.Substring(0, Math.Min(100, pub.Summary.Length))...</p>
+                                }
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <a href="#" class="btn btn-outline-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-journal-richtext fs-1 text-muted mb-3 d-block"></i>
+                    <p class="text-muted">No publications found.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageNumber - 1)">Previous</a>
+                    </li>
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageNumber + 1)">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+</section>

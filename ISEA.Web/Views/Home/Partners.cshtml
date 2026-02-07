@@ -1,0 +1,149 @@
+@{
+    ViewData["Title"] = "Partners";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold mb-2">Our Partners</h1>
+        <p class="text-muted">Collaborating for a better future</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Global Partnerships</h2>
+                <p class="lead text-muted">
+                    ISEA works with leading organizations worldwide to advance science and education.
+                </p>
+                <p class="text-muted">
+                    Our partnerships span government agencies, universities, research institutions, NGOs,
+                    and private sector organizations committed to making a positive impact on society.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="display-4 fw-bold text-primary">50+</div>
+                        <small class="text-muted">Partner Organizations</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="display-4 fw-bold text-primary">30+</div>
+                        <small class="text-muted">Countries</small>
+                    </div>
+                    <div class="col-4">
+                        <div class="display-4 fw-bold text-primary">100+</div>
+                        <small class="text-muted">Joint Projects</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-5" />
+
+        <h3 class="fw-bold mb-4">Strategic Partners</h3>
+        <div class="row mb-5">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="bg-light rounded p-4 mb-3">
+                            <i class="bi bi-building fs-1 text-primary"></i>
+                        </div>
+                        <h5>United Nations</h5>
+                        <p class="text-muted small">UNESCO, UNDP partnership for sustainable development goals</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="bg-light rounded p-4 mb-3">
+                            <i class="bi bi-mortarboard fs-1 text-success"></i>
+                        </div>
+                        <h5>Harvard University</h5>
+                        <p class="text-muted small">Research collaboration and faculty exchange programs</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="bg-light rounded p-4 mb-3">
+                            <i class="bi bi-globe fs-1 text-info"></i>
+                        </div>
+                        <h5>World Bank</h5>
+                        <p class="text-muted small">Educational development projects in emerging economies</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="card h-100 text-center p-4">
+                    <div class="card-body">
+                        <div class="bg-light rounded p-4 mb-3">
+                            <i class="bi bi-cpu fs-1 text-warning"></i>
+                        </div>
+                        <h5>Microsoft Research</h5>
+                        <p class="text-muted small">AI and technology innovation partnerships</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="fw-bold mb-4">Academic Partners</h3>
+        <div class="row mb-5">
+            @{
+                var universities = new[] { "MIT", "Oxford University", "Stanford University", "ETH Zurich",
+                    "University of Tokyo", "Tsinghua University", "Cambridge University", "Berkeley" };
+            }
+            @foreach (var uni in universities)
+            {
+                <div class="col-6 col-md-4 col-lg-3 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="bi bi-mortarboard text-primary"></i>
+                            </div>
+                            <span class="fw-medium">@uni</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <h3 class="fw-bold mb-4">Industry Partners</h3>
+        <div class="row mb-5">
+            @{
+                var companies = new[] { "Google", "IBM", "Siemens", "Samsung", "Intel", "NVIDIA", "Huawei", "Tesla" };
+            }
+            @foreach (var company in companies)
+            {
+                <div class="col-6 col-md-4 col-lg-3 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="bg-light rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                <i class="bi bi-building text-success"></i>
+                            </div>
+                            <span class="fw-medium">@company</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <hr class="my-5" />
+
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h3 class="fw-bold mb-4">Become a Partner</h3>
+                <p class="text-muted mb-4">
+                    Interested in partnering with ISEA? We welcome collaborations with organizations
+                    that share our commitment to advancing science and education globally.
+                </p>
+                <a asp-controller="Contact" asp-action="Index" class="btn btn-primary btn-lg px-5">
+                    <i class="bi bi-envelope me-2"></i>Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

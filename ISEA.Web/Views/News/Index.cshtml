@@ -1,0 +1,107 @@
+@model ISEA.Application.Common.Models.PaginatedList<ISEA.Application.DTOs.News.NewsListDto>
+@{
+    ViewData["Title"] = "News";
+}
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h1 class="fw-bold mb-2">News & Updates</h1>
+        <p class="text-muted">Stay informed with the latest news from ISEA</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <!-- Search & Filter -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" name="search" class="form-control" placeholder="Search news..." value="@ViewBag.Search" />
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <button type="submit" class="btn btn-primary w-100">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- News Grid -->
+        <div class="row">
+            @if (Model.Items.Any())
+            {
+                @foreach (var news in Model.Items)
+                {
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100">
+                            @if (!string.IsNullOrEmpty(news.FeaturedImageUrl))
+                            {
+                                <img src="@news.FeaturedImageUrl" class="card-img-top" alt="@news.Title" />
+                            }
+                            else
+                            {
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <i class="bi bi-newspaper fs-1 text-muted"></i>
+                                </div>
+                            }
+                            <div class="card-body">
+                                @if (!string.IsNullOrEmpty(news.CategoryName))
+                                {
+                                    <span class="badge bg-secondary mb-2">@news.CategoryName</span>
+                                }
+                                @if (news.IsFeatured)
+                                {
+                                    <span class="badge badge-featured mb-2">Featured</span>
+                                }
+                                <h5 class="card-title">@news.Title</h5>
+                                <p class="card-text text-muted">@news.Summary</p>
+                            </div>
+                            <div class="card-footer bg-transparent">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="bi bi-calendar me-1"></i>
+                                        @(news.PublishedAt?.ToString("MMM dd, yyyy") ?? "")
+                                    </small>
+                                    <a asp-action="Details" asp-route-slug="@news.Slug" class="btn btn-sm btn-primary">
+                                        Read More
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12 text-center py-5">
+                    <i class="bi bi-newspaper fs-1 text-muted mb-3 d-block"></i>
+                    <p class="text-muted">No news articles found.</p>
+                </div>
+            }
+        </div>
+
+        <!-- Pagination -->
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageNumber - 1)" asp-route-search="@ViewBag.Search">Previous</a>
+                    </li>
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                            <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-search="@ViewBag.Search">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageNumber + 1)" asp-route-search="@ViewBag.Search">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+</section>
